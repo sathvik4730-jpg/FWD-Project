@@ -1,0 +1,266 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Bank of Books</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0d1b2a;
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: #e5e7eb;
+      color: #0d1b2a;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #f0b429;
+    }
+   header a {
+  text-decoration: none;
+  color: inherit;
+  }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #0d1b2a;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: linear-gradient(rgba(10, 24, 41, 0.85), rgba(10, 24, 41, 0.85)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1500&q=80') no-repeat center/cover;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: #f0b429;
+    }
+
+    .hero p {
+      margin: 20px auto;
+      max-width: 700px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin: 40px auto;
+      max-width: 800px;
+      background: white;
+      padding: 10px;
+      border-radius: 50px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 50px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      padding: 15px 30px;
+      background: #f0b429;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      color: black;
+      font-weight: bold;
+    }
+
+    .buttons {
+      text-decoration: none;
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-size: 18px;
+      border: 2px solid #f0b429;
+      cursor: pointer;
+      background: #f0b429;
+      color: black;
+      font-weight: bold;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #f0b429;
+    }
+    /* NAV BUTTON LINKS */
+.nav-btn {
+  padding: 10px 22px;
+  border-radius: 12px;
+  text-decoration: none;   /* 🔥 removes underline */
+  font-weight: 500;
+  color: #0d1b2a;
+  background: #e5e7eb;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* PRIMARY BUTTON */
+.nav-btn.primary {
+  background: #f0b429;
+  font-weight: 600;
+}
+
+/* HOVER EFFECT */
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* OPTIONAL: click effect */
+.nav-btn:active {
+  transform: scale(0.96);
+}
+/* ALL BUTTONS */
+button {
+  transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* CLICK EFFECT */
+button:active {
+  transform: scale(0.97);
+}
+a {
+  text-decoration: none;
+}
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">World Bank <span>of Books</span></div>
+   
+    <div class="auth-buttons">
+  <a href="login.html" class="nav-btn">Login</a>
+  <a href="signup.html" class="nav-btn primary">Join Free</a>
+</div>
+
+  </header>
+
+  <section class="hero">
+    <div class="badge">🌍 Trusted by 50,000+ students worldwide</div>
+    <h1>Unlock the World's <span>Knowledge Library</span></h1>
+    <p>Access millions of books, textbooks, and academic resources. Borrow, read, and learn from anywhere in the world — completely free for students.</p>
+
+   <div class="search-box">
+  <input id="searchInput" type="text" placeholder="Search for books..." />
+  <button id="searchBtn" type="button">Search</button>
+</div>
+
+<div id="results" style="max-width:800px;margin:20px auto;"></div>
+
+
+    <p>Popular: Mathematics, Physics, Literature, Computer Science</p>
+
+    <div class=" auth-buttons">
+      <button class="btn"><a href="start-reading.html" style="color:inherit;">📚 Explore Library</a></button>
+      <button class="btn btn-outline"><a href="join-student.html" style="color:inherit;">🎓 Join as Student</a></button>
+    </div>
+  </section>
+  <script>
+  // LIST OF BOOKS (PDF FILES)
+  const books = [
+    { title: "Mathematics", file: "mathematics.pdf" },
+    { title: "Physics", file: "physics.pdf" },
+    { title: "Computer Science", file: "computer-science.pdf" },
+    { title: "Literature", file: "literature.pdf" },
+    { title: "Anatomy", file: "anatomy.pdf" }
+  ];
+
+  const searchInput = document.querySelector(".search-box input");
+  const searchButton = document.querySelector(".search-box button");
+  const resultsDiv = document.getElementById("results");
+
+  searchButton.addEventListener("click", searchBooks);
+
+  function searchBooks() {
+    const query = searchInput.value.toLowerCase();
+    resultsDiv.innerHTML = "";
+
+    const filteredBooks = books.filter(book =>
+      book.title.toLowerCase().includes(query)
+    );
+
+    if (filteredBooks.length === 0) {
+      resultsDiv.innerHTML = "<p>No books found.</p>";
+      return;
+    }
+
+    filteredBooks.forEach(book => {
+      const div = document.createElement("div");
+      div.style.background = "#1b263b";
+      div.style.padding = "15px";
+      div.style.borderRadius = "10px";
+      div.style.marginBottom = "10px";
+
+      div.innerHTML = `
+        📘 <strong>${book.title}</strong><br>
+        <a href="pdfs/${book.file}" target="_blank" style="color:#f0b429;">
+          Open PDF
+        </a>
+      `;
+
+      resultsDiv.appendChild(div);
+    });
+  }
+</script>
+
+</body>
+</html>

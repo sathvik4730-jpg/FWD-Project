@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #1c92d2, #f2fcfe);
+      min-height:100vh;
+      padding:30px;
+    }
+
+    .container {
+      max-width:1000px;
+      margin:auto;
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:25px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background:#fff;
+      border-radius:20px;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .profile-card img {
+      width:120px;
+      margin-bottom:15px;
+    }
+
+    .profile-card h2 {
+      margin-bottom:5px;
+    }
+
+    .profile-card p {
+      font-size:0.9rem;
+      opacity:0.8;
+      margin-bottom:20px;
+    }
+
+    .profile-details {
+      text-align:left;
+      font-size:0.95rem;
+    }
+
+    .profile-details div {
+      margin-bottom:10px;
+    }
+
+    .btn-group {
+      margin-top:25px;
+      display:flex;
+      justify-content:space-between;
+    }
+
+    button {
+      padding:10px 22px;
+      border:none;
+      border-radius:25px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .back-btn { background:#2c5364; color:#fff; }
+    .logout-btn { background:#ffd86b; color:#2c5364; }
+
+    /* Dashboard */
+    .dashboard {
+      background:#fff;
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .dashboard h3 {
+      margin-bottom:20px;
+      font-size:1.4rem;
+    }
+
+    .stats {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap:20px;
+    }
+
+    .stat-card {
+      background:linear-gradient(135deg, #667eea, #764ba2);
+      color:#fff;
+      padding:20px;
+      border-radius:16px;
+      text-align:center;
+    }
+
+    .stat-card h1 {
+      font-size:2.5rem;
+      margin-bottom:5px;
+    }
+
+    .recent {
+      margin-top:30px;
+    }
+
+    .recent h4 {
+      margin-bottom:15px;
+    }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.9rem;
+    }
+
+    table th, table td {
+      padding:12px;
+      text-align:left;
+      border-bottom:1px solid #eee;
+    }
+
+    table th { background:#f4f6f9; }
+
+    @media(max-width:800px) {
+      .container { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Profile -->
+  <div class="profile-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" />
+    <h2 id="profileName">Student</h2>
+    <p>Online Library Member</p>
+
+    <div class="profile-details">
+      <div><strong>Username:</strong> <span id="username"></span></div>
+      <div><strong>Role:</strong> Student</div>
+      <div><strong>Library Access:</strong> Active</div>
+      <div><strong>Member Since:</strong> 2025</div>
+    </div>
+
+    <div class="btn-group">
+      <button class="back-btn" onclick="goBack()">Back</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard">
+    <h3>Student Dashboard</h3>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h1 id="booksRead">12</h1>
+        <p>Books Read</p>
+      </div>
+      <div class="stat-card">
+        <h1 id="booksDownloaded">7</h1>
+        <p>Books Downloaded</p>
+      </div>
+      <div class="stat-card">
+        <h1 id="booksSaved">5</h1>
+        <p>Saved for Later</p>
+      </div>
+    </div>
+
+    <div class="recent">
+      <h4>Recently Accessed Books</h4>
+      <table>
+        <tr>
+          <th>Book Name</th>
+          <th>Action</th>
+          <th>Date</th>
+        </tr>
+        <tr>
+          <td>Introduction to AI</td>
+          <td>Read</td>
+          <td>10 Aug 2025</td>
+        </tr>
+        <tr>
+          <td>Web Development Basics</td>
+          <td>Downloaded</td>
+          <td>08 Aug 2025</td>
+        </tr>
+        <tr>
+          <td>Data Structures</td>
+          <td>Read</td>
+          <td>05 Aug 2025</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // AUTH CHECK
+  const username = localStorage.getItem("username");
+  if (!username) window.location.href = "login.html";
+
+  document.getElementById("profileName").textContent = username;
+  document.getElementById("username").textContent = username;
+
+  // SAFE INITIALIZATION (do NOT break other pages)
+  if (!localStorage.getItem("readBooks")) {
+    localStorage.setItem("readBooks", JSON.stringify([]));
+  }
+  if (!localStorage.getItem("downloadedBooks")) {
+    localStorage.setItem("downloadedBooks", JSON.stringify([]));
+  }
+
+  const booksRead = JSON.parse(localStorage.getItem("readBooks")).length;
+  const booksDownloaded = JSON.parse(localStorage.getItem("downloadedBooks")).length;
+  const booksSaved = parseInt(localStorage.getItem("booksSaved")) || 0;
+
+  document.getElementById("booksRead").textContent = booksRead;
+  document.getElementById("booksDownloaded").textContent = booksDownloaded;
+  document.getElementById("booksSaved").textContent = booksSaved;
+
+  function goBack() { window.history.back(); }
+
+  function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

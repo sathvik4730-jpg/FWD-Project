@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Bank Off Books – Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+    body {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color:#fff;
+    }
+
+    .welcome-container {
+      max-width:650px;
+      padding:60px 70px;
+      text-align:center;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      border-radius:24px;
+      box-shadow:0 25px 50px rgba(0,0,0,0.4);
+      animation: fadeUp 1.2s ease;
+    }
+
+    .title {
+      font-size:2.8rem;
+      font-weight:700;
+      margin-bottom:10px;
+      letter-spacing:1px;
+    }
+
+    .subtitle {
+      font-size:1.2rem;
+      margin-bottom:35px;
+      opacity:0.9;
+    }
+
+    .username { color:#ffd86b; }
+
+    .quote {
+      font-size:1.25rem;
+      font-style:italic;
+      line-height:1.8;
+      margin:30px 0 10px;
+      color:#f1f1f1;
+    }
+
+    .author {
+      font-size:1rem;
+      opacity:0.8;
+      margin-bottom:35px;
+    }
+
+    .divider {
+      width:80px;
+      height:4px;
+      background: linear-gradient(135deg, #ffe259, #ffa751);
+      margin:25px auto;
+      border-radius:10px;
+    }
+
+    footer {
+      font-size:0.9rem;
+      opacity:0.7;
+      margin-top:20px;
+    }
+
+    /* ✅ BUTTONS */
+    .btn-group {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .letsgo-btn {
+      padding: 14px 40px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #2c5364;
+      background: linear-gradient(135deg, #ffe259, #ffa751);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn {
+      padding: 14px 32px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #fff;
+      background: transparent;
+      border: 2px solid #ffd86b;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .letsgo-btn:hover,
+    .logout-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    @keyframes fadeUp {
+      from {opacity:0; transform:translateY(40px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="welcome-container">
+    <h1 class="title">World Bank Of Books</h1>
+    <p class="subtitle">
+      Welcome, <span class="username" id="displayUser">Guest</span>
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="quote">
+      “Transparency is the foundation of trust, and trust is the currency of sustainable development.”
+    </p>
+    <p class="author">— Project Insight</p>
+
+    <!-- ✅ BUTTONS -->
+    <div class="btn-group">
+      <button class="letsgo-btn" onclick="goToDashboard()">Let’s Go</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <footer>
+      Empowering accountability • Driving transparency
+    </footer>
+  </div>
+
+  <!-- ✅ SCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var username = localStorage.getItem("username");
+
+      if (!username) {
+        // Block direct access
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("displayUser").textContent = username;
+      }
+    });
+
+    function goToDashboard() {
+      window.location.href = "dashboard.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("username");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

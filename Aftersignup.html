@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Account Created</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url('img.jpg') no-repeat center/cover;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 420px;
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      text-align: center;
+    }
+
+    .icon-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(46, 213, 115, 0.2);
+      border: 2px solid #2ecc71;
+      color: #2ecc71;
+      font-size: 34px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #d6e4ff;
+      margin-bottom: 18px;
+    }
+
+    .site-name {
+      color: #ffc857;
+      font-weight: 600;
+    }
+
+    .details {
+      font-size: 13px;
+      color: #e0e6ff;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 25px;
+      padding: 9px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+                  background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: #3498db;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #2980b9;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="wrapper">
+    <div class="icon-circle">✓</div>
+
+    <h1>Account created!</h1>
+    <p class="subtitle">
+      Welcome to <span class="site-name">World Bank of Books</span>
+    </p>
+
+    <p class="details">
+      Your account has been successfully created.  
+      You can now sign in and start exploring books, saving favourites, and building your reading journey.
+    </p>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="goToLogin()">
+        Go to Login
+      </button>
+      <button class="btn btn-ghost" onclick="goHome()">
+        Back to Home
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function goToLogin() {
+      // change this path to your login page
+      window.location.href = "login.html";
+    }
+
+    function goHome() {
+      // change this path to your home/landing page
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

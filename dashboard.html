@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Library Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+    body { background:#f4f6f9; }
+
+    header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color:#fff;
+      padding:18px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .course-container {
+      padding:40px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap:30px;
+    }
+
+    .course-card {
+      background:#fff;
+      padding:30px;
+      border-radius:18px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .course-card h2 {
+      margin-top:15px;
+      color:#2c5364;
+    }
+
+    .logout-btn {
+      padding:8px 20px;
+      border-radius:30px;
+      border:2px solid #ffd86b;
+      background:transparent;
+      color:#ffd86b;
+      cursor:pointer;
+
+    }
+    .top-right-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.top-right-profile img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #ffd86b;
+}
+
+.top-right-profile span {
+  font-weight: 500;
+  color: #ffd86b;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Student Library</h1>
+  
+  <div class="top-right-profile" onclick="goProfile()">
+  <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile">
+  <span>Profile</span>
+</div>
+
+</header>
+
+<section class="course-container">
+
+  <div class="course-card" onclick="selectCourse('Medical')">
+    🩺
+    <h2>Medical</h2>
+  </div>
+
+  <div class="course-card" onclick="selectCourse('Engineering')">
+    ⚙️
+    <h2>Engineering</h2>
+  </div>
+
+  <div class="course-card" onclick="selectCourse('Law')">
+    ⚖️
+    <h2>Law</h2>
+  </div>
+
+  <div class="course-card" onclick="selectCourse('Science')">
+    🔬
+    <h2>Science</h2>
+  </div>
+
+  <div class="course-card" onclick="selectCourse('Commerce')">
+    💼
+    <h2>Commerce</h2>
+  
+
+
+</section>
+
+<script>
+  function selectCourse(course) {
+    localStorage.setItem("selectedCourse", course);
+    window.location.href = "subjects.html";
+  }
+
+  function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const username = localStorage.getItem("username");
+    if (!username) window.location.href = "login.html";
+    document.getElementById("studentName").textContent = username;
+  });
+
+  function goProfile() {
+    window.location.href = "profile.html";
+  }
+</script>
+
+</body>
+</html>

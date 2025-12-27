@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { background:#f4f6f9; }
+
+    header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color:#fff;
+      padding:18px 40px;
+    }
+
+    .subject-container {
+      padding:40px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap:25px;
+    }
+
+    .subject-card {
+      background:#fff;
+      padding:25px;
+      border-radius:16px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-6px);
+    }
+    
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 🔥 THIS pushes profile to right */
+  padding: 20px 40px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+}
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+}
+
+.top-right-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.top-right-profile img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.top-right-profile:hover {
+  opacity: 0.85;
+}
+
+
+  </style>
+</head>
+<body>
+
+<header class="top-header">
+  <h1 id="courseTitle">Subjects</h1>
+
+  <div class="top-right-profile" onclick="goProfile()">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile">
+    <span>Profile</span>
+  </div>
+</header>
+
+<section class="subject-container" id="subjects"></section>
+
+<script>
+  const course = localStorage.getItem("selectedCourse");
+
+  if (!course) {
+    window.location.href = "dashboard.html";
+  }
+
+  document.getElementById("courseTitle").textContent = course + " Subjects";
+
+  const subjectsData = {
+    Medical: ["Anatomy", "Physiology", "Pathology", "Pharmacology"],
+    Engineering: ["Mathematics", "Data Structures", "Digital Electronics", "Operating Systems"],
+    Law: ["Constitutional Law", "Criminal Law", "Contract Law"],
+    Science: ["Physics", "Chemistry", "Biology"],
+    Commerce: ["Accounting", "Economics", "Business Studies"]
+  };
+
+  const container = document.getElementById("subjects");
+
+  subjectsData[course].forEach(subject => {
+    const div = document.createElement("div");
+    div.className = "subject-card";
+    div.innerHTML = `<h3>${subject}</h3>`;
+    div.onclick = () => {
+      localStorage.setItem("selectedSubject", subject);
+      window.location.href = "books.html";
+    };
+    container.appendChild(div);
+  });
+
+
+
+  const username = localStorage.getItem("username");
+  if (!username) window.location.href = "login.html";
+  document.getElementById("studentName").textContent = username;
+
+  function goProfile() {
+    window.location.href = "profile.html";
+  }
+</script>
+
+</body>
+</html>
